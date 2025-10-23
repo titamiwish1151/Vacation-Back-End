@@ -1,0 +1,30 @@
+package com.example.travelapp.controllers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.travelapp.DTO.ExcursionDTO;
+import com.example.travelapp.services.ExcursionService;
+
+import org.springframework.http.ResponseEntity;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/vacations")
+public class ExcursionController {
+
+	private final ExcursionService excursionService;
+
+	@Autowired
+	public ExcursionController(ExcursionService excursionService) {
+		this.excursionService = excursionService;
+	}
+
+	@GetMapping("/{vacationId}/excursions")
+	public ResponseEntity<List<ExcursionDTO>> getExcursions(@PathVariable Long vacationId) {
+		List<ExcursionDTO> excursions = excursionService.getExcursionsByVacationId(vacationId);
+		return ResponseEntity.ok(excursions);
+	}
+}
